@@ -21,3 +21,14 @@
 .free-planner-help h2{font-size:32px;line-height:1.15;margin-bottom:12px}
 .free-planner-help p{max-width:650px;color:var(--muted)}
 @media(max-width:760px){.free-planner-callout .wrap{flex-direction:column;align-items:flex-start;gap:16px}.free-planner-grid{grid-template-columns:1fr;gap:22px;padding-bottom:30px}.free-planner-preview{min-height:0;aspect-ratio:1.15;padding:16px}.free-planner-content{padding:20px}.free-planner-content .button{width:100%}.free-planner-help{padding-bottom:35px}}
+
+ /* Highly visible homepage-only free-download banner. */
+.free-planner-home-banner{background:#fff3c4;border-block:1px solid #ecd780;padding:17px 0}
+.free-planner-home-banner .wrap{gap:22px}
+.free-planner-home-banner .eyebrow{color:#183c63;font-size:12px;font-weight:800;letter-spacing:1.2px}
+.free-planner-home-banner .eyebrow span{font-size:19px;line-height:1;margin-right:4px;color:#b87900;vertical-align:-1px}
+.free-planner-home-banner h2{font-size:clamp(24px,2.5vw,34px);margin:5px 0 3px}
+.free-planner-home-banner p:not(.eyebrow){font-size:15px;line-height:1.45;color:#163652}
+.free-planner-home-banner .button{gap:10px;text-align:center;min-height:52px;max-width:100%;white-space:normal}
+.free-planner-home-banner .button span{font-size:20px}
+@media(max-width:760px){.free-planner-home-banner{padding:15px 0}.free-planner-home-banner .wrap{gap:12px}.free-planner-home-banner h2{font-size:25px;line-height:1.16}.free-planner-home-banner .eyebrow{font-size:10px;letter-spacing:1px}.free-planner-home-banner p:not(.eyebrow){font-size:14px}.free-planner-home-banner .button{width:100%;min-height:48px}}
