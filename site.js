@@ -66,7 +66,7 @@
   // Share & Save: only verified Every Star shop/listing links. No cookies or requests here.
   // The seller's own Share link uses everystarlearning.etsy.com with the same listing path.
   var shareHost = 'everystarlearning.etsy.com';
-  var ownEtsyListings = new Set(('4552805204 4569533069 4569544529 4569555393 4569583914 4569605684 4569679543 4569724393 4580320135 4581008802 4581013492 4583697837 4583705375 4583708103 4583710505 4583711396 4583714410 4583715039 4583722227 4583727966 4592630857 4592643058 4592644314 4592645278 4592647050 4592647822 4596095189 4598871574 4599371647 4599391562 4599393550 4599397192 4606492787 4616489681 4621959457 4621962253 4622410257 4622984148 4623334254 4629745876 4629746877 4631227041 4635549643 4644946433 4644975856').split(' '));
+  var ownEtsyListings = new Set(('4552805204 4569533069 4569544529 4569555393 4569583914 4569605684 4569679543 4569724393 4580320135 4581013492 4583697837 4583705375 4583708103 4583710505 4583711396 4583714410 4583715039 4583722227 4583727966 4592630857 4592643058 4592644314 4592645278 4592647050 4592647822 4596095189 4598871574 4599371647 4599391562 4599393550 4599397192 4606492787 4616489681 4621959457 4621962253 4622410257 4622984148 4623334254 4629745876 4629746877 4631227041 4635549643 4644946433 4644975856 4646427703').split(' '));
   function shareSaveHref(href) {
     var url;
     try { url = new URL(href); } catch (_) { return href; }
@@ -89,8 +89,18 @@
       if (next !== link.href) link.href = next;
     });
   }
+  function refreshPackSale() {
+    var price = document.querySelectorAll('[data-esl-pack-sale-price]');
+    if (!price.length) return;
+    var remaining = Date.parse('2026-12-24T00:00:00Z') - Date.now();
+    var active = remaining > 0;
+    price.forEach(function(node) { node.textContent = active ? '\u00a3104.99' : '\u00a3149.99'; });
+    document.querySelectorAll('[data-esl-pack-sale-note]').forEach(function(node) { node.hidden = !active; });
+    if (active) window.setTimeout(refreshPackSale, Math.min(remaining, 2147483647));
+  }
   function initialise() {
     enableShareSave();
+    refreshPackSale();
     panel = document.createElement('section');
     panel.className = 'cookie-panel'; panel.setAttribute('aria-labelledby','cookie-title');
     panel.hidden = Boolean(choice) || isStaff() || staffPage;

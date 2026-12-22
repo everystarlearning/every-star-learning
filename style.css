@@ -31,3 +31,9 @@
 /* Keep enlarged text within its grid and allow prices/actions to wrap. */
 .footer-grid>*{min-width:0;overflow-wrap:anywhere}.hero-grid>*,.feature-grid>*,.seasonal>*,.editorial>*,.review-grid>*{min-width:0}.actions,.featured-caption,.product-title{flex-wrap:wrap}h1,h2,h3,.product-title>*{overflow-wrap:anywhere}.product-title>*{min-width:0}.product-title strong{flex-shrink:0}
 .privacy-content{overflow-wrap:anywhere}
+
+/* Now & Next feature: full product image, two equally weighted choices. */
+.hero-display.now-next-hero .hero-photo{display:block;aspect-ratio:1.17;object-fit:contain;background:#fff}
+.now-next-feature .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.now-next-feature .product-photo img{aspect-ratio:1;object-fit:contain}
+@media(max-width:760px){.now-next-feature .product-grid{grid-template-columns:1fr;gap:35px}.hero-display.now-next-hero .hero-photo{aspect-ratio:1}}
