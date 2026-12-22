@@ -63,7 +63,34 @@
       if (loaded) location.reload();
     }
   }
+  // Share & Save: only verified Every Star shop/listing links. No cookies or requests here.
+  // The seller's own Share link uses everystarlearning.etsy.com with the same listing path.
+  var shareHost = 'everystarlearning.etsy.com';
+  var ownEtsyListings = new Set(('4552805204 4569533069 4569544529 4569555393 4569583914 4569605684 4569679543 4569724393 4580320135 4581008802 4581013492 4583697837 4583705375 4583708103 4583710505 4583711396 4583714410 4583715039 4583722227 4583727966 4592630857 4592643058 4592644314 4592645278 4592647050 4592647822 4596095189 4598871574 4599371647 4599391562 4599393550 4599397192 4606492787 4616489681 4621959457 4621962253 4622410257 4622984148 4623334254 4629745876 4629746877 4631227041 4635549643 4644946433 4644975856').split(' '));
+  function shareSaveHref(href) {
+    var url;
+    try { url = new URL(href); } catch (_) { return href; }
+    if (url.protocol !== 'https:' || !['www.etsy.com','etsy.com'].includes(url.hostname)) return href;
+    var listing = url.pathname.match(/^\/(?:uk\/)?listing\/(\d+)(?:\/|$)/);
+    if (listing && ownEtsyListings.has(listing[1])) {
+      url.hostname = shareHost;
+      return url.href;
+    }
+    if (/^\/(?:uk\/)?shop\/EveryStarLearning\/?$/i.test(url.pathname)) {
+      url.hostname = shareHost;
+      url.pathname = '/';
+      return url.href;
+    }
+    return href;
+  }
+  function enableShareSave() {
+    document.querySelectorAll('a[href]').forEach(function (link) {
+      var next = shareSaveHref(link.href);
+      if (next !== link.href) link.href = next;
+    });
+  }
   function initialise() {
+    enableShareSave();
     panel = document.createElement('section');
     panel.className = 'cookie-panel'; panel.setAttribute('aria-labelledby','cookie-title');
     panel.hidden = Boolean(choice) || isStaff() || staffPage;
@@ -117,7 +144,7 @@
     if (!link) return;
     var url;
     try { url = new URL(link.href); } catch (_) { return; }
-    if (url.hostname !== 'www.etsy.com' && url.hostname !== 'etsy.com') return;
+    if (!['www.etsy.com','etsy.com',shareHost].includes(url.hostname)) return;
     var placement = link.dataset.etsyLocation || (link.closest('header') ? 'header' : link.closest('footer') ? 'footer' : link.closest('.product') ? 'product_card' : link.closest('.hero') ? 'hero' : link.closest('.review-band') ? 'review' : link.closest('.seasonal') ? 'seasonal' : link.closest('.closing') ? 'closing' : 'page_cta');
     var product = url.pathname.match(/\/listing\/(\d+)/);
     var details = {
